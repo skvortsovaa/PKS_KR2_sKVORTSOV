@@ -1,0 +1,167 @@
+﻿<Window x:Class="NetworkAnalyzerApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Анализатор сетевых подключений"
+        Height="720" Width="1200"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="300"/>
+            <ColumnDefinition Width="10"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Левая часть: список интерфейсов -->
+        <GroupBox Header="Сетевые интерфейсы" Grid.Column="0" Padding="8">
+            <DockPanel>
+                <Button Content="Обновить список"
+                        Height="32"
+                        Margin="0,0,0,10"
+                        DockPanel.Dock="Top"
+                        Click="RefreshInterfaces_Click"/>
+
+                <ListBox x:Name="InterfacesListBox"
+                         DisplayMemberPath="DisplayName"
+                         SelectionChanged="InterfacesListBox_SelectionChanged"/>
+            </DockPanel>
+        </GroupBox>
+
+        <!-- Правая часть -->
+        <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+
+                <!-- Информация об интерфейсе -->
+                <GroupBox Header="Информация о выбранном интерфейсе" Margin="0,0,0,10" Padding="10">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="220"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Text="Имя:" FontWeight="Bold" Grid.Row="0" Grid.Column="0" Margin="0,4"/>
+                        <TextBlock x:Name="NameTextBlock" Grid.Row="0" Grid.Column="1" Margin="0,4"/>
+
+                        <TextBlock Text="Описание:" FontWeight="Bold" Grid.Row="1" Grid.Column="0" Margin="0,4"/>
+                        <TextBlock x:Name="DescriptionTextBlock" Grid.Row="1" Grid.Column="1" Margin="0,4" TextWrapping="Wrap"/>
+
+                        <TextBlock Text="IP-адрес:" FontWeight="Bold" Grid.Row="2" Grid.Column="0" Margin="0,4"/>
+                        <TextBlock x:Name="IpTextBlock" Grid.Row="2" Grid.Column="1" Margin="0,4"/>
+
+                        <TextBlock Text="Маска подсети:" FontWeight="Bold" Grid.Row="3" Grid.Column="0" Margin="0,4"/>
+                        <TextBlock x:Name="MaskTextBlock" Grid.Row="3" Grid.Column="1" Margin="0,4"/>
+
+                        <TextBlock Text="MAC-адрес:" FontWeight="Bold" Grid.Row="4" Grid.Column="0" Margin="0,4"/>
+                        <TextBlock x:Name="MacTextBlock" Grid.Row="4" Grid.Column="1" Margin="0,4"/>
+
+                        <TextBlock Text="Состояние:" FontWeight="Bold" Grid.Row="5" Grid.Column="0" Margin="0,4"/>
+                        <TextBlock x:Name="StatusTextBlock" Grid.Row="5" Grid.Column="1" Margin="0,4"/>
+
+                        <TextBlock Text="Скорость:" FontWeight="Bold" Grid.Row="6" Grid.Column="0" Margin="0,4"/>
+                        <TextBlock x:Name="SpeedTextBlock" Grid.Row="6" Grid.Column="1" Margin="0,4"/>
+
+                        <TextBlock Text="Тип интерфейса:" FontWeight="Bold" Grid.Row="7" Grid.Column="0" Margin="0,4"/>
+                        <TextBlock x:Name="TypeTextBlock" Grid.Row="7" Grid.Column="1" Margin="0,4"/>
+                    </Grid>
+                </GroupBox>
+
+                <!-- Анализ URL -->
+                <GroupBox Header="Проверка и анализ URL/URI" Margin="0,0,0,10" Padding="10">
+                    <StackPanel>
+                        <TextBox x:Name="UrlTextBox"
+                                 Height="30"
+                                 Margin="0,0,0,10"
+                                 VerticalContentAlignment="Center"
+                                 Text="https://www.google.com/search?q=test#section"/>
+
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                            <Button Content="Анализировать"
+                                    Width="130"
+                                    Height="32"
+                                    Margin="0,0,10,0"
+                                    Click="AnalyzeUrl_Click"/>
+
+                            <Button Content="Очистить"
+                                    Width="100"
+                                    Height="32"
+                                    Click="ClearResults_Click"/>
+                        </StackPanel>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="220"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Text="Схема:" FontWeight="Bold" Grid.Row="0" Grid.Column="0" Margin="0,4"/>
+                            <TextBlock x:Name="SchemeTextBlock" Grid.Row="0" Grid.Column="1" Margin="0,4"/>
+
+                            <TextBlock Text="Хост:" FontWeight="Bold" Grid.Row="1" Grid.Column="0" Margin="0,4"/>
+                            <TextBlock x:Name="HostTextBlock" Grid.Row="1" Grid.Column="1" Margin="0,4"/>
+
+                            <TextBlock Text="Порт:" FontWeight="Bold" Grid.Row="2" Grid.Column="0" Margin="0,4"/>
+                            <TextBlock x:Name="PortTextBlock" Grid.Row="2" Grid.Column="1" Margin="0,4"/>
+
+                            <TextBlock Text="Путь:" FontWeight="Bold" Grid.Row="3" Grid.Column="0" Margin="0,4"/>
+                            <TextBlock x:Name="PathTextBlock" Grid.Row="3" Grid.Column="1" Margin="0,4"/>
+
+                            <TextBlock Text="Параметры запроса:" FontWeight="Bold" Grid.Row="4" Grid.Column="0" Margin="0,4"/>
+                            <TextBlock x:Name="QueryTextBlock" Grid.Row="4" Grid.Column="1" Margin="0,4" TextWrapping="Wrap"/>
+
+                            <TextBlock Text="Фрагмент:" FontWeight="Bold" Grid.Row="5" Grid.Column="0" Margin="0,4"/>
+                            <TextBlock x:Name="FragmentTextBlock" Grid.Row="5" Grid.Column="1" Margin="0,4"/>
+
+                            <TextBlock Text="Ping:" FontWeight="Bold" Grid.Row="6" Grid.Column="0" Margin="0,4"/>
+                            <TextBlock x:Name="PingTextBlock" Grid.Row="6" Grid.Column="1" Margin="0,4"/>
+
+                            <TextBlock Text="DNS:" FontWeight="Bold" Grid.Row="7" Grid.Column="0" Margin="0,4"/>
+                            <TextBlock x:Name="DnsTextBlock" Grid.Row="7" Grid.Column="1" Margin="0,4" TextWrapping="Wrap"/>
+
+                            <TextBlock Text="Тип адреса:" FontWeight="Bold" Grid.Row="8" Grid.Column="0" Margin="0,4"/>
+                            <TextBlock x:Name="AddressTypeTextBlock" Grid.Row="8" Grid.Column="1" Margin="0,4"/>
+
+                            <TextBlock Text="Результат:" FontWeight="Bold" Grid.Row="9" Grid.Column="0" Margin="0,4"/>
+                            <TextBlock x:Name="ResultTextBlock" Grid.Row="9" Grid.Column="1" Margin="0,4" TextWrapping="Wrap"/>
+                        </Grid>
+                    </StackPanel>
+                </GroupBox>
+
+                <!-- История -->
+                <GroupBox Header="История проверенных URL" Padding="10">
+                    <DockPanel>
+                        <Button Content="Очистить историю"
+                                DockPanel.Dock="Top"
+                                Height="32"
+                                Margin="0,0,0,10"
+                                Click="ClearHistory_Click"/>
+
+                        <ListBox x:Name="HistoryListBox"
+                                 DisplayMemberPath="DisplayText"
+                                 MouseDoubleClick="HistoryListBox_MouseDoubleClick"/>
+                    </DockPanel>
+                </GroupBox>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>
